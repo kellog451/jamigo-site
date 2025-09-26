@@ -1504,47 +1504,124 @@ section,
 # Gallery Section
 --------------------------------------------------------------*/
 .gallery {
-  overflow: hidden;
+  overflow: visible;
 }
 
-.gallery .swiper-wrapper {
-  height: auto;
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 1200px;
 }
 
-.gallery .swiper-pagination {
-  margin-top: 20px;
+.gallery-item {
+  flex: 0 0 calc(25% - 15px);
+  max-width: calc(25% - 15px);
   position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  aspect-ratio: 1;
 }
 
-.gallery .swiper-pagination .swiper-pagination-bullet {
-  background-color: color-mix(in srgb, var(--default-color), transparent 85%);
-  border: 0;
-  width: 12px;
-  height: 12px;
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item a {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(206, 18, 18, 0.8);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.gallery-item:hover a::before {
   opacity: 1;
 }
 
-.gallery .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: var(--accent-color);
+.gallery-item a::after {
+  content: '\f002';
+  font-family: "bootstrap-icons";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.gallery-item:hover a::after {
   opacity: 1;
 }
 
-.gallery .swiper-slide-active {
-  text-align: center;
-}
-
-@media (min-width: 992px) {
-  .gallery .swiper-wrapper {
-    padding: 40px 0;
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .gallery-item {
+    flex: 0 0 calc(50% - 10px);
+    max-width: calc(50% - 10px);
+    aspect-ratio: 1;
   }
+  
+  .gallery-grid {
+    gap: 15px;
+  }
+}
 
-  .gallery .swiper-slide-active {
-    background: var(--background-color);
-    border: 6px solid var(--accent-color);
-    padding: 4px;
-    z-index: 1;
-    transform: scale(1.2);
-    transition: none;
+@media (max-width: 768px) {
+  .gallery-item {
+    flex: 0 0 calc(50% - 7.5px);
+    max-width: calc(50% - 7.5px);
+    aspect-ratio: 1;
+  }
+  
+  .gallery-grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-item {
+    flex: 0 0 100%;
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+  
+  .gallery-grid {
+    gap: 15px;
   }
 }
 
@@ -1649,8 +1726,46 @@ section,
 }
 
 /*--------------------------------------------------------------
-# Starter Section Section
+# Contact Section Fix
 --------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
+/* Fix for contact section visibility issues */
+#contact {
+  position: relative;
+  z-index: 1;
+  display: block !important;
+  visibility: visible !important;
+  min-height: 400px;
+  clear: both;
+  margin-top: 0;
+  padding-top: 80px;
+}
+
+/* Ensure contact section content is visible */
+#contact .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Fix for large screens */
+@media (min-width: 1200px) {
+  #contact {
+    padding: 80px 0;
+  }
+}
+
+/* Ensure the section is properly spaced from previous content */
+#contact::before {
+  content: "";
+  display: block;
+  height: 1px;
+  clear: both;
+}
+
+/* Fix potential overflow issues from gallery section */
+.gallery {
+  overflow: visible !important;
+}
+
+.gallery .swiper-wrapper {
+  overflow: visible !important;
 }

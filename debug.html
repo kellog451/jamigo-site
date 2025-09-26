@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Contact Section</title>
+    <style>
+        body { margin: 0; padding: 20px; font-family: Arial, sans-serif; }
+        .debug-section { 
+            border: 2px solid red; 
+            margin: 20px 0; 
+            padding: 20px; 
+            background: #f9f9f9;
+        }
+        .contact { 
+            background: lightblue; 
+            padding: 40px 0;
+            min-height: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-section">
+        <h2>Section Before Contact</h2>
+        <p>This is content before the contact section</p>
+    </div>
+    
+    <section id="contact" class="contact debug-section">
+        <h2>Contact Section</h2>
+        <p>This is the contact section content</p>
+        <div style="height: 200px; background: yellow;">
+            Contact form would go here
+        </div>
+    </section>
+    
+    <div class="debug-section">
+        <h2>Footer</h2>
+        <p>This is the footer content</p>
+    </div>
+</body>
+</html>

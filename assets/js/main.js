@@ -94,7 +94,7 @@
    */
   function aosInit() {
     AOS.init({
-      duration: 600,
+      duration: 300,
       easing: 'ease-in-out',
       once: true,
       mirror: false
@@ -172,5 +172,19 @@
   }
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
+
+  /**
+   * Fix contact section visibility
+   */
+  window.addEventListener('load', function() {
+    const contactSection = document.querySelector('#contact');
+    if (contactSection) {
+      // Ensure contact section is visible
+      contactSection.style.display = 'block';
+      contactSection.style.visibility = 'visible';
+      contactSection.style.position = 'relative';
+      contactSection.style.zIndex = '1';
+    }
+  });
 
 })();
