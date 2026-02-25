@@ -25,7 +25,7 @@ Visit the live website: [Coming Soon]
 ## Contact
 
 - **Phone**: +256 772 294 133
-- **Email**: reservations@jamigo.org
+- **Email**: reservations@jamigoenterprises.org
 - **Location**: Jamigo Restaurant and Accommodation, Kibale, Pallisa. Along Pallisa - Kumi Highway
 
 ---
